@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { MDXRemote } from "next-mdx-remote/rsc";
 import FadeIn from "@/components/FadeIn";
+import HoverPreview from "@/components/HoverPreview";
 import { getProjects, formatDate } from "@/lib/content";
 
 export const metadata: Metadata = {
@@ -54,66 +55,73 @@ export default function ProjectsPage() {
 
       <div className="my-8 border-t border-border" />
 
-      <div className="divide-y divide-border">
-        {projects.map((project, i) =>
-          project.inline ? (
-            <FadeIn key={project.slug} delay={i * 0.05} className="py-5">
-              {project.date && (
-                <div className="font-[family-name:var(--font-label)] text-xs tracking-wide tabular-nums text-muted">
-                  {formatDate(project.date)}
+      <HoverPreview
+        images={projects.flatMap((p) =>
+          p.thumbnail && !p.inline ? [p.thumbnail] : [],
+        )}
+      >
+        <div className="divide-y divide-border">
+          {projects.map((project, i) =>
+            project.inline ? (
+              <FadeIn key={project.slug} delay={i * 0.05} className="py-5">
+                {project.date && (
+                  <div className="font-[family-name:var(--font-label)] text-xs tracking-wide tabular-nums text-muted">
+                    {formatDate(project.date)}
+                  </div>
+                )}
+                {project.url ? (
+                  <a
+                    href={project.url}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="group mt-1 inline-flex items-center gap-2 font-[family-name:var(--font-display)] text-xl font-medium transition-colors hover:text-accent"
+                  >
+                    {project.title}
+                    <span
+                      aria-hidden
+                      className="inline-block transition-transform group-hover:translate-x-1"
+                    >
+                      &rarr;
+                    </span>
+                  </a>
+                ) : (
+                  <h2 className="mt-1 font-[family-name:var(--font-display)] text-xl font-medium">
+                    {project.title}
+                  </h2>
+                )}
+                <div className="prose-journal mt-3 leading-relaxed text-foreground/90">
+                  <MDXRemote source={project.content} />
                 </div>
-              )}
-              {project.url ? (
-                <a
-                  href={project.url}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="group mt-1 inline-flex items-center gap-2 font-[family-name:var(--font-display)] text-xl font-medium transition-colors hover:text-accent"
+              </FadeIn>
+            ) : (
+              <FadeIn key={project.slug} delay={i * 0.05}>
+                <Link
+                  href={`/projects/${project.slug}`}
+                  data-preview={project.thumbnail}
+                  className="group flex items-center justify-between gap-4 py-5"
                 >
-                  {project.title}
+                  <div>
+                    {project.date && (
+                      <div className="font-[family-name:var(--font-label)] text-xs tracking-wide tabular-nums text-muted">
+                        {formatDate(project.date)}
+                      </div>
+                    )}
+                    <div className="mt-1 font-[family-name:var(--font-display)] text-lg transition-colors group-hover:text-accent">
+                      {project.title}
+                    </div>
+                  </div>
                   <span
                     aria-hidden
-                    className="inline-block transition-transform group-hover:translate-x-1"
+                    className="shrink-0 font-[family-name:var(--font-display)] text-xl text-muted transition-all group-hover:translate-x-1 group-hover:text-accent"
                   >
                     &rarr;
                   </span>
-                </a>
-              ) : (
-                <h2 className="mt-1 font-[family-name:var(--font-display)] text-xl font-medium">
-                  {project.title}
-                </h2>
-              )}
-              <div className="prose-journal mt-3 leading-relaxed text-foreground/90">
-                <MDXRemote source={project.content} />
-              </div>
-            </FadeIn>
-          ) : (
-            <FadeIn key={project.slug} delay={i * 0.05}>
-              <Link
-                href={`/projects/${project.slug}`}
-                className="group flex items-center justify-between gap-4 py-5"
-              >
-                <div>
-                  {project.date && (
-                    <div className="font-[family-name:var(--font-label)] text-xs tracking-wide tabular-nums text-muted">
-                      {formatDate(project.date)}
-                    </div>
-                  )}
-                  <div className="mt-1 font-[family-name:var(--font-display)] text-lg transition-colors group-hover:text-accent">
-                    {project.title}
-                  </div>
-                </div>
-                <span
-                  aria-hidden
-                  className="shrink-0 font-[family-name:var(--font-display)] text-xl text-muted transition-all group-hover:translate-x-1 group-hover:text-accent"
-                >
-                  &rarr;
-                </span>
-              </Link>
-            </FadeIn>
-          )
-        )}
-      </div>
+                </Link>
+              </FadeIn>
+            ),
+          )}
+        </div>
+      </HoverPreview>
     </div>
   );
 }
