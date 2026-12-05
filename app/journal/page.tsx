@@ -30,7 +30,7 @@ export default function JournalPage() {
               className="group flex items-baseline justify-between gap-4 py-5"
             >
               <div>
-                <div className="font-[family-name:var(--font-mono)] text-xs text-muted">
+                <div className="font-[family-name:var(--font-label)] text-xs tracking-wide tabular-nums text-muted">
                   {formatDate(post.date)}
                 </div>
                 <div className="mt-1 font-[family-name:var(--font-display)] text-lg transition-colors group-hover:text-accent">

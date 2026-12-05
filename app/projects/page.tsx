@@ -59,7 +59,7 @@ export default function ProjectsPage() {
           project.inline ? (
             <FadeIn key={project.slug} delay={i * 0.05} className="py-5">
               {project.date && (
-                <div className="font-[family-name:var(--font-mono)] text-xs text-muted">
+                <div className="font-[family-name:var(--font-label)] text-xs tracking-wide tabular-nums text-muted">
                   {formatDate(project.date)}
                 </div>
               )}
@@ -95,7 +95,7 @@ export default function ProjectsPage() {
               >
                 <div>
                   {project.date && (
-                    <div className="font-[family-name:var(--font-mono)] text-xs text-muted">
+                    <div className="font-[family-name:var(--font-label)] text-xs tracking-wide tabular-nums text-muted">
                       {formatDate(project.date)}
                     </div>
                   )}

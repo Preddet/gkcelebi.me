@@ -44,7 +44,7 @@ function EntryBlock({ entry }: { entry: Entry }) {
             entry.title
           )}
         </div>
-        <div className="shrink-0 font-[family-name:var(--font-mono)] text-xs text-muted">
+        <div className="shrink-0 font-[family-name:var(--font-label)] text-xs tracking-wide tabular-nums text-muted">
           {entry.date}
         </div>
       </div>

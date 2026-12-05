@@ -45,7 +45,7 @@ export default async function JournalPostPage({
         <h1 className="mt-3 font-[family-name:var(--font-display)] text-3xl font-semibold tracking-tight">
           {post.title}
         </h1>
-        <div className="mt-2 font-[family-name:var(--font-mono)] text-xs text-muted">
+        <div className="mt-2 font-[family-name:var(--font-label)] text-xs tracking-wide tabular-nums text-muted">
           {formatDate(post.date)}
         </div>
         {post.subtitle && (
@@ -110,7 +110,7 @@ export default async function JournalPostPage({
                 <span className="font-[family-name:var(--font-display)] transition-colors group-hover:text-accent">
                   {p.title}
                 </span>
-                <span className="shrink-0 font-[family-name:var(--font-mono)] text-xs text-muted">
+                <span className="shrink-0 font-[family-name:var(--font-label)] text-xs tracking-wide tabular-nums text-muted">
                   {formatDate(p.date)}
                 </span>
               </Link>
