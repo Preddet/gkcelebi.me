@@ -12,13 +12,13 @@ export default function AboutPage() {
   return (
     <div className="max-w-2xl">
       <FadeIn>
-        <div className="relative aspect-video w-full overflow-hidden rounded-md bg-border">
+        <div className="relative aspect-[4/3] w-full overflow-hidden rounded-md bg-border">
           <Image
-            src="/images/gokberk.jpeg"
+            src="/images/gokberk-venice.jpg"
             alt="Gökberk Çelebi"
             fill
             sizes="(max-width: 768px) 100vw, 640px"
-            className="object-cover object-[50%_82%]"
+            className="object-cover"
             priority
           />
         </div>
