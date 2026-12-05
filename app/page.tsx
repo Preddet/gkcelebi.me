@@ -35,8 +35,12 @@ export default function Home() {
           <p className="mt-6 leading-relaxed text-foreground/90">
             I&rsquo;m a bioengineering student at IZTECH. When I&rsquo;m not
             studying I&rsquo;m usually diving, taking photos or listening to
-            classical music. This is where I keep my projects, photos and the
-            occasional journal post.
+            classical music.
+          </p>
+          <p className="mt-4 leading-relaxed text-foreground/90">
+            Here you can check out my projects and 3D models, look through my
+            photos or read the occasional journal post. If something catches
+            your eye feel free to reach out.
           </p>
         </div>
         <div className="hidden w-48 shrink-0 self-center sm:block sm:w-56 lg:w-64 lg:self-start">
