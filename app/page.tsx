@@ -33,12 +33,10 @@ export default function Home() {
             Türkiye
           </p>
           <p className="mt-6 leading-relaxed text-foreground/90">
-            I&rsquo;m a bioengineering student at IZTECH with a few obsessions
-            I can&rsquo;t quite shake — diving, photography and music. This
-            site is where those things live. I made it for the small details
-            that deserve a bit more attention, whether that&rsquo;s thirty
-            meters underwater, in a frame I almost didn&rsquo;t take, or a
-            song I&rsquo;ve had on repeat for weeks.
+            I&rsquo;m a bioengineering student at IZTECH. When I&rsquo;m not
+            studying I&rsquo;m usually diving, taking photos or listening to
+            classical music. This is where I keep my projects, photos and the
+            occasional journal post.
           </p>
         </div>
         <div className="hidden w-48 shrink-0 self-center sm:block sm:w-56 lg:w-64 lg:self-start">
