@@ -2,12 +2,12 @@ export const resumeHeader = {
   name: "Gökberk Çelebi",
   phone: "+90 505 213 63 33",
   email: "gokberkcelebi@std.iyte.edu.tr",
-  location: "Urla, İzmir",
+  location: "İzmir, Türkiye",
   linkedin: "https://www.linkedin.com/in/g%C3%B6kberk-%C3%A7elebi/",
 };
 
 export const summary =
-  "Bioengineering undergraduate currently gaining hands-on experience in nanobody production and protein engineering through research lab work. Driven by a strong interest in protein design and production for therapeutic applications. Seeking internships to further develop hands-on expertise in protein engineering and contribute to the development of next-generation biologics.";
+  "Bioengineering undergraduate with hands-on experience in protein production and antibody engineering from research lab work, and a computational background in protein sequence and structure analysis. Driven by a strong interest in computational protein design and in applying designed proteins to therapeutic development.";
 
 export type Entry = {
   title: string;
@@ -23,103 +23,73 @@ export const education: Entry[] = [
     title: "Izmir Institute of Technology",
     subtitle: "Bachelor of Science in Bioengineering",
     date: "September 2023 – Present",
-    bullets: ["GPA 3.4 / 4.0"],
+    bullets: ["GPA 3.41 / 4.0"],
   },
 ];
 
 export const experience: Entry[] = [
   {
+    title: "Undergraduate Researcher",
+    org: "Peptide & Protein Engineering Laboratory, IZTECH",
+    date: "September 2026 – Present",
+    bullets: [
+      "Designing an engineered variant of the HIV-1 capsid protein and expressing it as a target for validating capsid-inhibitory candidate molecules.",
+      "Carrying out recombinant protein expression, purification and characterization.",
+    ],
+  },
+  {
     title: "Research Intern",
-    org: "Izmir Biomedicine and Genome Center (IBG), Kalyoncu Laboratory",
+    org: "Antibody Engineering Laboratory, Izmir Biomedicine and Genome Center (Advisor: Dr. Sibel Kalyoncu)",
     date: "August 2026 – September 2026",
     bullets: [
-      "Worked in Dr. Sibel Kalyoncu's antibody engineering laboratory on developing nanobody candidates against immune-checkpoint targets and studying how immune-checkpoint molecules interact.",
-      "Performed ELISA and pH-dependent binding assays, SDS-PAGE and Western blot analysis, Protein A affinity chromatography, and wound healing assays with quantitative image analysis.",
+      "Contributed to nanobody discovery against immune-checkpoint targets and to characterizing interactions between checkpoint molecules.",
+      "Performed ELISA assays, SDS-PAGE and Western blot analysis, Protein A affinity chromatography and wound healing assays with quantitative image analysis.",
     ],
   },
   {
-    title: "Undergraduate Researcher",
-    org: "TÜBİTAK 2247-C STAR Program, IZTECH",
+    title: "Research Intern",
+    org: "TÜBİTAK 2247-C STAR Program, IZTECH (Advisor: Asst. Prof. Hümeyra Taşkent Sezgin)",
     date: "January 2026 – July 2026",
     bullets: [
-      "Conducted research on antibody engineering under Asst. Prof. Hümeyra Taşkent Sezgin within the TÜBİTAK 2247-C STAR Program, focusing on nanobodies targeting HIV-1 capsid proteins.",
-      "Hands-on experience in recombinant protein expression, Ni-NTA & ion exchange chromatography, SDS-PAGE & UV characterization and PCR applications.",
+      "Conducted antibody engineering research on nanobodies targeting the HIV-1 capsid protein.",
+      "Carried out recombinant protein expression and purification using Ni-NTA affinity and ion exchange chromatography, assessing purity by SDS-PAGE.",
     ],
   },
-];
-
-export const activities: Entry[] = [
-  {
-    title: "President",
-    org: "IZTECH Sub-Aqua Society",
-    date: "June 2025 – June 2026",
-    bullets: [
-      "Managed operations for a 200+ member society (dive trips, seminars and outreach projects) while designing and facilitating SCUBA courses for new members.",
-    ],
-  },
-  {
-    title: "Chairperson",
-    org: "IEEE IZTECH Student Branch, Engineering in Medicine and Biology Society (EMBS)",
-    date: "September 2024 – September 2025",
-    bullets: [
-      "Elected Chairperson, organized student-led technical trips, trainings and seminars reaching 100+ attendees.",
-    ],
-  },
-];
-
-export const skills = {
-  technical:
-    "Recombinant Protein Expression, SDS-PAGE & UV Absorbance, PCR, Chromatography (Ni-NTA, Ion Exchange, Size Exclusion, Protein A), ELISA & pH-Dependent Binding Assays, Western Blotting, Scratch Wound Healing Assay, Mammalian Cell Culture",
-  software: "SnapGene, ImageJ, Fusion 360, ANSYS, Basic Python, Microsoft 365, Adobe Suite",
-};
-
-export const languages = [
-  { label: "English", value: "Advanced" },
-  { label: "Turkish", value: "Native" },
 ];
 
 export const projects: Entry[] = [
   {
-    title: "smartepitope.gkcelebi.me",
+    title: "Disulfide-Linked Dimeric HIV-1 Capsid Mutant for Inhibitor Screening",
+    subtitle: "Co-Researcher, TÜBİTAK 2209-A Research Project (Advisor: Asst. Prof. Hümeyra Taşkent Sezgin)",
+    date: "November 2026 – Present",
+    bullets: [
+      "Introduced A14C and E45C mutations into the HIV-1 capsid gene by site-directed mutagenesis, produced the mutant proteins recombinantly and purified them by ion exchange chromatography.",
+      "Will link the two mutants into a disulfide-bonded dimer that reproduces the interface between two neighbouring monomers in the capsid lattice, then screen capsid inhibitor candidates against the mutant dimer by differential scanning fluorimetry (DSF).",
+    ],
+  },
+  {
+    title: "SmartEpitope",
     href: "https://smartepitope.gkcelebi.me",
-    subtitle: "SmartEpitope — Epitope Discovery Platform",
+    subtitle: "Personal Epitope Discovery Project, smartepitope.gkcelebi.me",
     date: "March 2026",
     bullets: [
-      "Developed a personal bioinformatics project exploring potential binding sites on viral antigens (SARS-CoV-2, SARS-CoV-1, Influenza A) by combining entropy-based conservation scoring with Meta's ESM-2 protein language model.",
-      "Compared model predictions against IEDB epitope records using IoU metric and integrated Mol* for 3D structural visualization.",
-    ],
-  },
-  {
-    title: "htspeptidelab.com",
-    href: "https://htspeptidelab.com",
-    subtitle: "Peptide & Protein Engineering Research Group",
-    date: "February 2026",
-    bullets: [
-      "Developed and currently maintain the official laboratory website using HTML5, CSS3 and JavaScript to showcase research projects, publications and the team.",
+      "Built a platform that predicts candidate binding sites on viral antigens (SARS-CoV-2, SARS-CoV-1, Influenza A) by combining entropy-based conservation scoring with Meta's ESM-2 protein language model.",
+      "Benchmarked predictions against IEDB epitope records using an IoU metric and integrated Mol* for interactive 3D structural visualization.",
     ],
   },
 ];
 
-export const programs: Entry[] = [
+export const skills = [
   {
-    title: "Program Participant - Possible With You",
-    org: "Novartis Türkiye & Bilim Virüsü",
-    date: "January 2026 – September 2026",
-    bullets: [
-      "Selected as 1 of 100 from 1,000 applicants for an 8-month program focused on career readiness, mentorship, and professional identity building.",
-    ],
+    label: "Wet Lab",
+    value:
+      "Recombinant Protein Expression, Chromatography (Ni-NTA, Ion Exchange, Size Exclusion, Protein A), ELISA, SDS-PAGE, Western Blotting, PCR, DSF, Oligomerization Assays, Phage Display, Mammalian Cell Culture, Wound Healing Assay",
   },
-  {
-    title: "Inclusion School Participant",
-    org: "AstraZeneca Türkiye",
-    date: "December 2025 – June 2026",
-    bullets: [
-      "Selected as 1 of 50 university students nationwide for a 6-month DEI-focused program on inclusive leadership, gender equality, bias awareness, and social impact design.",
-    ],
-  },
+  { label: "Computational", value: "Biopython, AlphaFold, ESM-3, PyMOL, ChimeraX, SnapGene, ImageJ" },
+  { label: "Software", value: "GraphPad Prism, Autodesk Fusion, ANSYS, Adobe Suite" },
 ];
 
-export const certifications = [
-  { label: "Fundamentals of Western Blotting", org: "Bio-Rad Academy" },
-  { label: "Autodesk 360 Certification", org: "Autodesk" },
+export const languages = [
+  { label: "English", value: "Advanced" },
+  { label: "Turkish", value: "Native" },
 ];

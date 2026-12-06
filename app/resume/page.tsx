@@ -5,19 +5,16 @@ import {
   summary,
   education,
   experience,
-  activities,
+  projects,
   skills,
   languages,
-  projects,
-  programs,
-  certifications,
   type Entry,
 } from "@/lib/resume";
 
 export const metadata: Metadata = {
   title: "Resume",
   description:
-    "Gökberk Çelebi's resume — Bioengineering student at IZTECH, research experience in antibody engineering, and personal projects.",
+    "Gökberk Çelebi's resume — Bioengineering student at IZTECH, research experience in protein and antibody engineering, and projects.",
 };
 
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
@@ -103,42 +100,10 @@ export default function ResumePage() {
           </div>
         </Section>
 
-        <Section title="Experience">
+        <Section title="Research Experience">
           <div className="space-y-6">
             {experience.map((entry) => (
-              <EntryBlock key={entry.title} entry={entry} />
-            ))}
-          </div>
-        </Section>
-
-        <Section title="Activities">
-          <div className="space-y-6">
-            {activities.map((entry) => (
-              <EntryBlock key={entry.title} entry={entry} />
-            ))}
-          </div>
-        </Section>
-
-        <Section title="Skills">
-          <div className="space-y-2 text-sm leading-relaxed text-foreground/90">
-            <p>
-              <span className="font-medium text-foreground">Technical Skills: </span>
-              {skills.technical}
-            </p>
-            <p>
-              <span className="font-medium text-foreground">Software Skills: </span>
-              {skills.software}
-            </p>
-          </div>
-        </Section>
-
-        <Section title="Languages">
-          <div className="space-y-1.5">
-            {languages.map((row) => (
-              <div key={row.label} className="flex justify-between text-sm">
-                <span className="font-medium text-foreground">{row.label}</span>
-                <span className="text-muted">{row.value}</span>
-              </div>
+              <EntryBlock key={entry.org} entry={entry} />
             ))}
           </div>
         </Section>
@@ -151,21 +116,24 @@ export default function ResumePage() {
           </div>
         </Section>
 
-        <Section title="Professional Programs">
-          <div className="space-y-6">
-            {programs.map((entry) => (
-              <EntryBlock key={entry.title} entry={entry} />
+        <Section title="Skills">
+          <div className="space-y-2 text-sm leading-relaxed text-foreground/90">
+            {skills.map((row) => (
+              <p key={row.label}>
+                <span className="font-medium text-foreground">{row.label}: </span>
+                {row.value}
+              </p>
             ))}
           </div>
         </Section>
 
-        <Section title="Certifications">
-          <div className="space-y-1.5 text-sm">
-            {certifications.map((c) => (
-              <p key={c.label}>
-                <span className="font-medium text-foreground">{c.label}, </span>
-                <span className="text-muted">{c.org}</span>
-              </p>
+        <Section title="Languages">
+          <div className="space-y-1.5">
+            {languages.map((row) => (
+              <div key={row.label} className="flex justify-between text-sm">
+                <span className="font-medium text-foreground">{row.label}</span>
+                <span className="text-muted">{row.value}</span>
+              </div>
             ))}
           </div>
         </Section>
