@@ -15,6 +15,7 @@ export type JournalPost = {
   cover?: string;
   coverCredit?: string;
   youtube?: string;
+  deck?: boolean;
   content: string;
 };
 

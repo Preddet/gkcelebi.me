@@ -6,7 +6,9 @@ import FadeIn from "@/components/FadeIn";
 import { getJournalPost, getJournalPosts, formatDate } from "@/lib/content";
 
 export function generateStaticParams() {
-  return getJournalPosts().map((post) => ({ slug: post.slug }));
+  return getJournalPosts()
+    .filter((post) => !post.deck)
+    .map((post) => ({ slug: post.slug }));
 }
 
 export async function generateMetadata({
